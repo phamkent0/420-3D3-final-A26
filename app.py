@@ -14,7 +14,7 @@ from flask import Flask, render_template
 # TODO (Partie B) : remplacer enregistrer_vente, total_par_categorie et
 # historique par RegistreVentes (importé depuis magasin)
 from magasin import (Employe, Succursale, Region, Compagnie,
-                      RegistreVentes, enregistrer_vente, total_par_categorie, historique)
+                      RegistreVentes)
 
 app = Flask(__name__)
 
@@ -101,7 +101,7 @@ def index():
     # et RegistreVentes().historique()
     categories = [
         {"nom": nom, "total": _argent(total)}
-        for nom, total in sorted(total_par_categorie().items())
+        for nom, total in sorted(RegistreVentes().total_par_categorie().items())
     ]
     return render_template(
         "index.html",
@@ -109,7 +109,7 @@ def index():
         total=_argent(compagnie.ventes_totales()),
         nb_transactions=compagnie.nombre_transactions(),
         categories=categories,
-        nb_historique=len(historique()),
+        nb_historique=len(RegistreVentes().historique()),
     )
 
 
