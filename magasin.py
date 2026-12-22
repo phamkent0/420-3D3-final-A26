@@ -11,24 +11,22 @@
 # ============================================================
 # Registre des ventes (liste globale + fonctions libres)
 # ============================================================
+from Singleton import RegistreVentes
 from composite import Composite
 
-_ventes = []   # chaque vente : {"employe": str, "montant": float, "categorie": str}
+   # chaque vente : {"employe": str, "montant": float, "categorie": str}
 
 
 def enregistrer_vente(employe_nom: str, montant: float, categorie: str) -> None:
-    _ventes.append({"employe": employe_nom, "montant": montant, "categorie": categorie})
+    RegistreVentes().enregistrer(employe_nom, montant, categorie)
 
 
 def total_par_categorie() -> dict:
-    totaux = {}
-    for v in _ventes:
-        totaux[v["categorie"]] = totaux.get(v["categorie"], 0.0) + v["montant"]
-    return totaux
+    return RegistreVentes().total_par_categorie()
 
 
 def historique() -> list:
-    return list(_ventes)
+    return RegistreVentes().historique()
 
 
 # ============================================================
@@ -45,14 +43,14 @@ class Employe(Composite):
 
     def ventes_totales(self) -> float:
         total = 0.0
-        for v in _ventes:
+        for v in RegistreVentes():
             if v["employe"] == self._nom:
                 total += v["montant"]
         return total
 
     def nombre_transactions(self) -> int:
         count = 0
-        for v in _ventes:
+        for v in RegistreVentes():
             if v["employe"] == self._nom:
                 count += 1
         return count
