@@ -11,6 +11,7 @@
 # ============================================================
 # Registre des ventes (liste globale + fonctions libres)
 # ============================================================
+from composite import Composite
 
 _ventes = []   # chaque vente : {"employe": str, "montant": float, "categorie": str}
 
@@ -34,9 +35,9 @@ def historique() -> list:
 # Employe
 # ============================================================
 
-class Employe:
+class Employe(Composite):
     def __init__(self, nom: str):
-        self._nom = nom
+        super().__init__(nom)
 
     @property
     def nom(self) -> str:
@@ -65,9 +66,9 @@ class Employe:
 # Succursale
 # ============================================================
 
-class Succursale:
+class Succursale(Composite):
     def __init__(self, nom: str):
-        self._nom = nom
+        super().__init__(nom)
         self._employes = []
 
     @property
@@ -100,9 +101,9 @@ class Succursale:
 # Region
 # ============================================================
 
-class Region:
+class Region(Composite):
     def __init__(self, nom: str):
-        self._nom = nom
+        super().__init__(nom)
         self._succursales = []
 
     @property
@@ -135,9 +136,9 @@ class Region:
 # Compagnie
 # ============================================================
 
-class Compagnie:
+class Compagnie(Composite):
     def __init__(self, nom: str):
-        self._nom = nom
+        super().__init__(nom)
         self._regions = []
 
     @property
